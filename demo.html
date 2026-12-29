@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es" data-mk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070a14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>MobilKit · Demo</title>
+  <link rel="stylesheet" href="css/mobilkit.min.css">
+  <style>
+    /* Estilos exclusivos de esta demo (no forman parte del framework) */
+    .demo-tabbar-preview {
+      width: 100%;
+      max-width: 100%;
+      margin: 14px 0 0;
+      border: 1px solid var(--mk-border);
+      border-radius: 18px;
+      box-shadow: none;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================================
+     PÁGINA 1 · INICIO
+     ===================================================================== -->
+<section class="mk-page" id="inicio">
+  <header class="mk-navbar">
+    <div class="mk-navbar-inner">
+      <h1 class="mk-navbar-title mk-navbar-title-start">MobilKit Lab <span class="mk-navbar-subtitle">Botones, páginas y tabbar</span></h1>
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-theme-toggle data-icon="sun" aria-label="Cambiar entre tema claro y oscuro"></button>
+    </div>
+  </header>
+
+  <main class="mk-content mk-has-fab">
+    <div class="mk-card mk-card-hero">
+      <span class="mk-chip mk-chip-accent mk-mb-sm" data-icon="grid">6 páginas en 1 solo HTML</span>
+      <h2 class="mk-h1">Botones, páginas y <span class="mk-gradient-text">tabbar</span></h2>
+      <p class="mk-card-text">
+        Este archivo reúne seis pantallas MobilKit que cambian sin recargar y sin dependencias.
+        Prueba los botones, viaja entre páginas con distintas transiciones y mira los ejemplos de tabbar.
+      </p>
+      <div class="mk-row mk-mt">
+        <a href="#botones" class="mk-btn mk-btn-primary" data-icon="star">Ver botones</a>
+        <a href="#paginas" class="mk-btn mk-btn-glass mk-btn-violet" data-icon="arrow-r">Probar transiciones</a>
+        <a href="#tabbar" class="mk-btn mk-btn-glass" data-icon="grid">Ejemplos de tabbar</a>
+      </div>
+    </div>
+
+    <h3 class="mk-section">Las pantallas de este archivo</h3>
+    <div class="mk-grid">
+      <a href="#botones" class="mk-card mk-card-link">
+        <span class="mk-icon-box mk-icon-box-primary" data-icon="star"></span>
+        <div class="mk-card-title">1 · Botones</div>
+        <p class="mk-card-text">8 colores × 5 estilos, tamaños, iconos y botones que navegan.</p>
+      </a>
+      <a href="#paginas" class="mk-card mk-card-link">
+        <span class="mk-icon-box mk-icon-box-info" data-icon="arrow-r"></span>
+        <div class="mk-card-title">2 · Navegar</div>
+        <p class="mk-card-text">Transiciones slide, slideback, fade, pop, flip y none.</p>
+      </a>
+      <a href="#detalle" class="mk-card mk-card-link">
+        <span class="mk-icon-box mk-icon-box-violet" data-icon="eye"></span>
+        <div class="mk-card-title">3 · Detalle</div>
+        <p class="mk-card-text">Sin tabbar y con FAB inferior. Recibe la transición elegida.</p>
+      </a>
+      <a href="#tabbar" class="mk-card mk-card-link">
+        <span class="mk-icon-box mk-icon-box-success" data-icon="grid"></span>
+        <div class="mk-card-title">4 · Tabbar</div>
+        <p class="mk-card-text">Glass, sólida, con badges y de 2, 3, 4 o 5 pestañas.</p>
+      </a>
+      <a href="#extras" class="mk-card mk-card-link">
+        <span class="mk-icon-box mk-icon-box-warning" data-icon="list"></span>
+        <div class="mk-card-title">5 · Extras</div>
+        <p class="mk-card-text">Paneles, diálogos, toasts, progreso, chips y más.</p>
+      </a>
+    </div>
+
+    <h3 class="mk-section">Atajos</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-primary" data-icon="eye" data-mk-dialog="#dlgAyuda">¿Multipágina en un solo HTML?</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-primary" data-mk-panel="#menu" data-icon="menu">Abrir menú lateral</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-violet" data-icon="refresh" onclick="MobilKit.go('#detalle', { transition: 'flip' })">Detalle con flip (JS)</button>
+        <a href="#detalle" class="mk-btn mk-btn-soft mk-btn-success" data-icon="arrow-r">Detalle con su transición</a>
+      </div>
+      <p class="mk-card-text">
+        También puedes usar el FAB <span class="mk-mono">?</span> de abajo a la derecha o tocar las pestañas inferiores.
+      </p>
+    </div>
+
+    <h3 class="mk-section">¿Cómo funciona?</h3>
+    <details class="mk-collapse" open>
+      <summary>Multipágina dentro del mismo archivo</summary>
+      <div class="mk-collapse-body">
+        <p>
+          Cada pantalla es un <span class="mk-mono">&lt;section class="mk-page" id="…"&gt;</span> dentro de este HTML.
+          MobilKit muestra una a la vez y sincroniza la dirección (<span class="mk-mono">#inicio</span>,
+          <span class="mk-mono">#botones</span>…). Los enlaces <span class="mk-mono">href="#pagina"</span> se
+          interceptan solos y el botón Atrás del navegador también funciona.
+        </p>
+        <pre class="mk-mono mk-small" style="margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere">&lt;section class="mk-page" id="inicio"&gt;…&lt;/section&gt;
+&lt;section class="mk-page" id="detalle" data-mk-transition="pop"&gt;…&lt;/section&gt;
+
+&lt;a href="#detalle" class="mk-btn mk-btn-primary"&gt;Abrir detalle&lt;/a&gt;</pre>
+      </div>
+    </details>
+    <details class="mk-collapse">
+      <summary>¿Y si quiero páginas en archivos separados?</summary>
+      <div class="mk-collapse-body">
+        Enlaza con <span class="mk-mono">data-mk-ajax="true"</span> o llama a
+        <span class="mk-mono">MobilKit.loadPage('otra.html')</span>: MobilKit descarga el HTML, toma su primer
+        <span class="mk-mono">.mk-page</span> y lo muestra con la transición indicada. Necesita un servidor HTTP(S);
+        si abres con <span class="mk-mono">file://</span> o la carga falla, el enlace navega de forma normal.
+      </div>
+    </details>
+  </main>
+
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#paginas" data-icon="arrow-r">Páginas</a>
+    <a class="mk-tab" href="#tabbar" data-icon="grid">Tabbar</a>
+    <a class="mk-tab" href="#extras" data-icon="list">Extras</a>
+  </nav>
+
+  <!-- FAB de ejemplo: abre el diálogo que explica la multipágina -->
+  <button type="button" class="mk-fab mk-fab-primary" data-mk-dialog="#dlgAyuda" data-icon="help" aria-label="Ayuda: ¿multipágina en un solo HTML?"></button>
+</section>
+
+<!-- =====================================================================
+     PÁGINA 2 · BOTONES
+     ===================================================================== -->
+<section class="mk-page" id="botones">
+  <header class="mk-navbar">
+    <div class="mk-navbar-inner">
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-panel="#menu" data-icon="menu" aria-label="Abrir menú"></button>
+      <h1 class="mk-navbar-title">Botones</h1>
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-theme-toggle data-icon="sun" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <main class="mk-content">
+    <div class="mk-card mk-card-hero">
+      <h2 class="mk-h2">Todos los estilos de <span class="mk-mono">mk-btn</span></h2>
+      <p class="mk-card-text">Toca cualquier botón para lanzar un toast. Al final de la página hay botones que cambian de pantalla.</p>
+    </div>
+
+    <h3 class="mk-section">8 colores · estilo sólido</h3>
+    <div class="mk-row">
+      <button type="button" class="mk-btn mk-btn-primary" data-demo-toast="Botón primary">Primary</button>
+      <button type="button" class="mk-btn mk-btn-success" data-demo-toast="Botón success">Success</button>
+      <button type="button" class="mk-btn mk-btn-warning" data-demo-toast="Botón warning">Warning</button>
+      <button type="button" class="mk-btn mk-btn-danger" data-demo-toast="Botón danger">Danger</button>
+      <button type="button" class="mk-btn mk-btn-info" data-demo-toast="Botón info">Info</button>
+      <button type="button" class="mk-btn mk-btn-violet" data-demo-toast="Botón violet">Violet</button>
+      <button type="button" class="mk-btn mk-btn-rose" data-demo-toast="Botón rose">Rose</button>
+      <button type="button" class="mk-btn mk-btn-neutral" data-demo-toast="Botón neutral">Neutral</button>
+    </div>
+
+    <h3 class="mk-section">Glassmorphism · <span class="mk-mono">mk-btn-glass</span></h3>
+    <div class="mk-card mk-card-hero">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-glass" data-demo-toast="Glass neutro">Glass</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-primary" data-demo-toast="Glass primary">Primary</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-success" data-demo-toast="Glass success">Success</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-warning" data-demo-toast="Glass warning">Warning</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-danger" data-demo-toast="Glass danger">Danger</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-info" data-demo-toast="Glass info">Info</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-violet" data-demo-toast="Glass violet">Violet</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-rose" data-demo-toast="Glass rose">Rose</button>
+      </div>
+      <p class="mk-card-text mk-mt-sm">Cristal esmerilado teñido con el color del botón. Combina cualquier color con <span class="mk-mono">mk-btn-glass</span>.</p>
+    </div>
+
+    <h3 class="mk-section">Neumorfismo · <span class="mk-mono">mk-btn-neu</span></h3>
+    <div class="mk-card">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-neu">Neutral</button>
+        <button type="button" class="mk-btn mk-btn-neu mk-btn-primary">Primary</button>
+        <button type="button" class="mk-btn mk-btn-neu mk-btn-success">Success</button>
+        <button type="button" class="mk-btn mk-btn-neu mk-btn-warning">Warning</button>
+        <button type="button" class="mk-btn mk-btn-neu mk-btn-danger">Danger</button>
+        <button type="button" class="mk-btn mk-btn-neu mk-btn-violet">Violet</button>
+      </div>
+      <p class="mk-card-text mk-mt-sm">Relieve con luces y sombras duales sobre una tarjeta del tema. Al pulsar, la sombra se invierte.</p>
+    </div>
+
+    <h3 class="mk-section">Soft y outline</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-soft">Soft</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-primary">Primary</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-success">Success</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-warning">Warning</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-danger">Danger</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-violet">Violet</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-rose">Rose</button>
+      </div>
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-outline">Outline</button>
+        <button type="button" class="mk-btn mk-btn-outline mk-btn-primary">Primary</button>
+        <button type="button" class="mk-btn mk-btn-outline mk-btn-success">Success</button>
+        <button type="button" class="mk-btn mk-btn-outline mk-btn-warning">Warning</button>
+        <button type="button" class="mk-btn mk-btn-outline mk-btn-danger">Danger</button>
+        <button type="button" class="mk-btn mk-btn-outline mk-btn-info">Info</button>
+      </div>
+    </div>
+
+    <h3 class="mk-section">Tamaños y formas</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-primary mk-btn-sm">Mini (sm)</button>
+        <button type="button" class="mk-btn mk-btn-primary">Normal</button>
+        <button type="button" class="mk-btn mk-btn-primary mk-btn-lg">Grande (lg)</button>
+      </div>
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-primary mk-btn-pill" data-icon="heart">Pill</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-icon" data-icon="heart" aria-label="Me gusta"></button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-icon mk-btn-sm" data-icon="share" aria-label="Compartir"></button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-icon mk-btn-lg" data-icon="bell" aria-label="Notificaciones"></button>
+      </div>
+      <button type="button" class="mk-btn mk-btn-primary mk-btn-block mk-btn-lg" data-icon="check">Botón de ancho completo</button>
+      <button type="button" class="mk-btn mk-btn-glass mk-btn-violet mk-btn-block" data-icon="upload">Bloque glass</button>
+    </div>
+
+    <h3 class="mk-section">Iconos y posiciones</h3>
+    <div class="mk-card">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-primary" data-icon="download" data-icon-pos="left">Izquierda</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-success" data-icon="send" data-icon-pos="right">Derecha</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-violet" data-icon="camera" data-icon-pos="top">Arriba</button>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-rose" data-icon="heart" data-icon-pos="bottom">Abajo</button>
+      </div>
+      <p class="mk-card-text mk-mt-sm"><span class="mk-mono">data-icon="nombre"</span> + <span class="mk-mono">data-icon-pos="left|right|top|bottom"</span>.</p>
+    </div>
+
+    <h3 class="mk-section">Estados y detalles</h3>
+    <div class="mk-card">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-primary" disabled>Disabled</button>
+        <a href="#botones" class="mk-btn mk-btn-primary mk-disabled" aria-disabled="true" data-icon="lock">Enlace deshabilitado</a>
+        <button type="button" class="mk-btn mk-btn-primary" data-icon="chat" onclick="MobilKit.toast('¡Hola desde onclick!')">Con onclick</button>
+        <button type="button" class="mk-btn mk-btn-soft" data-mk-ripple="false" data-icon="minus">Sin onda</button>
+      </div>
+      <p class="mk-card-text mk-mt-sm">
+        Desactiva un botón con <span class="mk-mono">disabled</span>, <span class="mk-mono">.mk-disabled</span> o
+        <span class="mk-mono">aria-disabled="true"</span>. <span class="mk-mono">data-mk-ripple="false"</span> quita solo la onda de ese elemento.
+      </p>
+    </div>
+
+    <h3 class="mk-section">Botones que cambian de página</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-row">
+        <a href="#inicio" class="mk-btn mk-btn-glass" data-mk-back data-icon="back">Atrás (data-mk-back)</a>
+        <a href="#detalle" class="mk-btn mk-btn-primary" data-mk-transition="pop" data-icon="arrow-r">Detalle con pop</a>
+        <a href="#tabbar" class="mk-btn mk-btn-soft mk-btn-violet" data-icon="grid">Ir a Tabbar</a>
+        <a href="#extras" class="mk-btn mk-btn-soft mk-btn-success" data-icon="list">Ir a Extras</a>
+        <button type="button" class="mk-btn mk-btn-soft" data-icon="refresh" onclick="MobilKit.go('#paginas', { transition: 'fade' })">Páginas con fade (JS)</button>
+      </div>
+      <p class="mk-card-text">
+        Un botón también puede ser un enlace <span class="mk-mono">&lt;a class="mk-btn mk-btn-primary"&gt;</span>:
+        conserva el aspecto de botón y navega sin recargar. <span class="mk-mono">data-mk-back</span> vuelve a la página anterior.
+      </p>
+    </div>
+  </main>
+
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#paginas" data-icon="arrow-r">Páginas</a>
+    <a class="mk-tab" href="#tabbar" data-icon="grid">Tabbar</a>
+    <a class="mk-tab" href="#extras" data-icon="list">Extras</a>
+  </nav>
+</section>
+
+<!-- =====================================================================
+     PÁGINA 3 · NAVEGAR (TRANSICIONES)
+     ===================================================================== -->
+<section class="mk-page" id="paginas">
+  <header class="mk-navbar">
+    <div class="mk-navbar-inner">
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-panel="#menu" data-icon="menu" aria-label="Abrir menú"></button>
+      <h1 class="mk-navbar-title">Navegar</h1>
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-theme-toggle data-icon="sun" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <main class="mk-content">
+    <div class="mk-card mk-card-hero">
+      <span class="mk-chip mk-chip-accent mk-mb-sm" data-icon="arrow-r">Transiciones</span>
+      <h2 class="mk-h2">Cambiar de página sin recargar</h2>
+      <p class="mk-card-text">
+        Los botones de abajo abren <span class="mk-mono">#detalle</span>, que tiene
+        <span class="mk-mono">data-mk-transition="pop"</span>. Si el enlace no indica transición se usa la de la página
+        destino; si la indica, manda la del enlace.
+      </p>
+    </div>
+
+    <h3 class="mk-section">Elige una transición · destino #detalle</h3>
+    <div class="mk-card">
+      <div class="mk-row">
+        <a href="#detalle" class="mk-btn mk-btn-primary" data-icon="star">La de la página (pop)</a>
+        <a href="#detalle" class="mk-btn mk-btn-glass mk-btn-primary" data-mk-transition="slide" data-icon="arrow-r">slide</a>
+        <a href="#detalle" class="mk-btn mk-btn-glass mk-btn-success" data-mk-transition="slideback" data-icon="arrow-l">slideback</a>
+        <a href="#detalle" class="mk-btn mk-btn-glass mk-btn-violet" data-mk-transition="fade" data-icon="eye">fade</a>
+        <a href="#detalle" class="mk-btn mk-btn-glass mk-btn-warning" data-mk-transition="flip" data-icon="refresh">flip</a>
+        <a href="#detalle" class="mk-btn mk-btn-glass" data-mk-transition="none" data-icon="minus">none</a>
+      </div>
+    </div>
+
+    <h3 class="mk-section">Dirección y opciones</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-row">
+        <a href="#inicio" class="mk-btn mk-btn-soft mk-btn-primary" data-mk-direction="reverse" data-icon="back">data-mk-direction="reverse"</a>
+        <a href="#detalle" class="mk-btn mk-btn-soft mk-btn-success" data-mk-transition="fade" data-icon="check">data-mk-transition="fade"</a>
+        <button type="button" class="mk-btn mk-btn-soft mk-btn-violet" data-icon="refresh" onclick="MobilKit.go('#detalle', { transition: 'flip' })">MobilKit.go con flip</button>
+        <button type="button" class="mk-btn mk-btn-soft" data-icon="home" onclick="MobilKit.showPage('#inicio', { transition: 'fade' })">MobilKit.showPage con fade</button>
+      </div>
+      <p class="mk-card-text">
+        Los dos primeros son enlaces con atributos; los otros dos llaman a la API desde JavaScript.
+        <span class="mk-mono">data-mk-direction="reverse"</span> equivale a <span class="mk-mono">slideback</span>.
+      </p>
+    </div>
+
+    <h3 class="mk-section">Evento mk:pagechange</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-row mk-between">
+        <span class="mk-muted mk-small">Última transición</span>
+        <span class="mk-chip mk-chip-accent mk-mono" id="demoUltimaTransicion">—</span>
+      </div>
+      <div class="mk-row mk-between">
+        <span class="mk-muted mk-small">Ruta</span>
+        <span class="mk-chip mk-mono" id="demoUltimaRuta">—</span>
+      </div>
+      <p class="mk-card-text">
+        Cada cambio de página emite <span class="mk-mono">mk:pagechange</span> con
+        <span class="mk-mono">{ from, to, transition }</span>. Vuelve a esta página desde el detalle para ver el último evento.
+      </p>
+    </div>
+
+    <h3 class="mk-section">Código</h3>
+    <details class="mk-collapse" open>
+      <summary>Enlaces y JavaScript</summary>
+      <div class="mk-collapse-body">
+        <pre class="mk-mono mk-small" style="margin: 0; white-space: pre-wrap; overflow-wrap: anywhere">&lt;!-- La transición de la página destino --&gt;
+&lt;section class="mk-page" id="detalle" data-mk-transition="pop"&gt;
+
+&lt;!-- Transición del enlace (manda sobre la de la página) --&gt;
+&lt;a href="#detalle" data-mk-transition="fade"&gt;Abrir con fade&lt;/a&gt;
+
+&lt;!-- Volver hacia atrás --&gt;
+&lt;a href="#inicio" data-mk-direction="reverse"&gt;Volver&lt;/a&gt;
+
+&lt;!-- Desde JavaScript --&gt;
+MobilKit.go('#detalle', { transition: 'flip' });
+MobilKit.showPage('#inicio', { transition: 'fade' });</pre>
+      </div>
+    </details>
+  </main>
+
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#paginas" data-icon="arrow-r">Páginas</a>
+    <a class="mk-tab" href="#tabbar" data-icon="grid">Tabbar</a>
+    <a class="mk-tab" href="#extras" data-icon="list">Extras</a>
+  </nav>
+</section>
+
+<!-- =====================================================================
+     PÁGINA 4 · DETALLE (sin tabbar, transición por defecto: pop)
+     ===================================================================== -->
+<section class="mk-page" id="detalle" data-mk-transition="pop">
+  <header class="mk-navbar">
+    <div class="mk-navbar-inner">
+      <a href="#inicio" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-back data-icon="back" aria-label="Atrás"></a>
+      <h1 class="mk-navbar-title">Detalle</h1>
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-theme-toggle data-icon="sun" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <main class="mk-content mk-has-fab">
+    <div class="mk-card mk-card-hero">
+      <span class="mk-chip mk-chip-accent mk-mb-sm" data-icon="eye">Página de detalle</span>
+      <h2 class="mk-h2">Esta página no tiene tabbar</h2>
+      <p class="mk-card-text">
+        Las barras inferiores son opcionales. Aquí navegas con el botón de volver de la navbar, los enlaces de abajo,
+        el botón Atrás del navegador o el FAB «Volver».
+      </p>
+    </div>
+
+    <h3 class="mk-section">Tu llegada</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-row mk-between">
+        <span class="mk-muted mk-small">Desde</span>
+        <span class="mk-chip mk-mono" id="detalleDesde">—</span>
+      </div>
+      <div class="mk-row mk-between">
+        <span class="mk-muted mk-small">Transición</span>
+        <span class="mk-chip mk-chip-accent mk-mono" id="detalleTransicion">—</span>
+      </div>
+      <p class="mk-card-text">
+        Se actualiza con el evento <span class="mk-mono">mk:pagechange</span> cada vez que entras aquí.
+      </p>
+    </div>
+
+    <h3 class="mk-section">Más acciones</h3>
+    <div class="mk-card">
+      <div class="mk-row">
+        <a href="#inicio" class="mk-btn mk-btn-primary" data-mk-back data-icon="back">Volver con data-mk-back</a>
+        <a href="#paginas" class="mk-btn mk-btn-glass" data-mk-transition="slideback" data-icon="arrow-l">Ir a Páginas (slideback)</a>
+        <a href="#extras" class="mk-btn mk-btn-soft mk-btn-violet" data-icon="list">Ir a Extras</a>
+        <a href="#tabbar" class="mk-btn mk-btn-soft mk-btn-success" data-icon="grid">Ir a Tabbar</a>
+      </div>
+    </div>
+
+    <details class="mk-collapse mk-mt">
+      <summary>¿Por qué aquí no hay tabbar?</summary>
+      <div class="mk-collapse-body">
+        Para mostrar que <span class="mk-mono">mk-tabbar</span> no es obligatoria. En una app real suele reservarse para
+        las secciones principales y dejar las páginas de detalle a pantalla completa con un botón de volver. El FAB usa
+        <span class="mk-mono">mk-fab-low</span> porque no hay barra inferior.
+      </div>
+    </details>
+  </main>
+
+  <!-- FAB extendido e inferior: vuelve a la página anterior -->
+  <a href="#inicio" class="mk-fab mk-fab-low mk-fab-primary mk-fab-extended" data-mk-back data-icon="back">Volver</a>
+</section>
+
+<!-- =====================================================================
+     PÁGINA 5 · TABBAR (galería de ejemplos)
+     ===================================================================== -->
+<section class="mk-page" id="tabbar">
+  <header class="mk-navbar">
+    <div class="mk-navbar-inner">
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-panel="#menu" data-icon="menu" aria-label="Abrir menú"></button>
+      <h1 class="mk-navbar-title">Tabbar</h1>
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-theme-toggle data-icon="sun" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <main class="mk-content">
+    <div class="mk-card mk-card-hero">
+      <span class="mk-chip mk-chip-accent mk-mb-sm" data-icon="grid">mk-tabbar</span>
+      <h2 class="mk-h1">Varias formas de <span class="mk-gradient-text">tabbar</span></h2>
+      <p class="mk-card-text">
+        La tabbar es opcional, se coloca al final de cada <span class="mk-mono">.mk-page</span> y marca sola la pestaña
+        activa. Abajo hay cuatro ejemplos dentro de tarjetas: sus pestañas también navegan. En pantallas de 640 px o más,
+        la barra real se convierte en una píldora flotante.
+      </p>
+    </div>
+
+    <h3 class="mk-section">Ejemplos dentro de tarjetas</h3>
+    <div class="mk-col">
+      <div class="mk-card">
+        <div class="mk-card-title">Glass · 3 pestañas</div>
+        <p class="mk-card-text">La versión por defecto: cristal esmerilado con desenfoque.</p>
+        <nav class="mk-tabbar demo-tabbar-preview" aria-label="Ejemplo de tabbar glass de 3 pestañas">
+          <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+          <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+          <a class="mk-tab" href="#extras" data-icon="list">Extras</a>
+        </nav>
+      </div>
+
+      <div class="mk-card">
+        <div class="mk-card-title">Sólida · 4 pestañas</div>
+        <p class="mk-card-text">Añade <span class="mk-mono">mk-tabbar-solid</span> para quitar el desenfoque.</p>
+        <nav class="mk-tabbar mk-tabbar-solid demo-tabbar-preview" aria-label="Ejemplo de tabbar sólida de 4 pestañas">
+          <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+          <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+          <a class="mk-tab" href="#paginas" data-icon="arrow-r">Páginas</a>
+          <a class="mk-tab" href="#extras" data-icon="list">Extras</a>
+        </nav>
+      </div>
+
+      <div class="mk-card">
+        <div class="mk-card-title">Con badges · 4 pestañas</div>
+        <p class="mk-card-text">Un <span class="mk-mono">&lt;span class="mk-badge"&gt;</span> dentro del tab se coloca sobre el icono.</p>
+        <nav class="mk-tabbar demo-tabbar-preview" aria-label="Ejemplo de tabbar con badges">
+          <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+          <a class="mk-tab" href="#botones" data-icon="star">Botones <span class="mk-badge">2</span></a>
+          <a class="mk-tab" href="#paginas" data-icon="arrow-r">Páginas</a>
+          <a class="mk-tab" href="#extras" data-icon="list">Extras <span class="mk-badge mk-badge-accent">9+</span></a>
+        </nav>
+      </div>
+
+      <div class="mk-card">
+        <div class="mk-card-title">Minimal · 2 pestañas</div>
+        <p class="mk-card-text">Una tabbar también puede tener solo dos destinos.</p>
+        <nav class="mk-tabbar demo-tabbar-preview" aria-label="Ejemplo de tabbar de 2 pestañas">
+          <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+          <a class="mk-tab" href="#extras" data-icon="list">Extras</a>
+        </nav>
+      </div>
+    </div>
+
+    <h3 class="mk-section">Código de una tabbar</h3>
+    <details class="mk-collapse" open>
+      <summary>Estructura mínima</summary>
+      <div class="mk-collapse-body">
+        <pre class="mk-mono mk-small" style="margin: 0; white-space: pre-wrap; overflow-wrap: anywhere">&lt;nav class="mk-tabbar" aria-label="Navegación principal"&gt;
+  &lt;a class="mk-tab" href="#inicio" data-icon="home"&gt;Inicio&lt;/a&gt;
+  &lt;a class="mk-tab" href="#extras" data-icon="list"&gt;
+    Extras &lt;span class="mk-badge"&gt;3&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/nav&gt;</pre>
+        <p class="mk-mt-sm">
+          No hace falta JavaScript: MobilKit marca <span class="mk-mono">.mk-active</span> y
+          <span class="mk-mono">aria-current="page"</span> en el tab cuya página está visible. La barra del final de esta
+          página es la tabbar real de la demo, con 5 pestañas.
+        </p>
+      </div>
+    </details>
+
+    <div class="mk-card mk-mt-sm">
+      <div class="mk-card-title">Tabbar y FAB</div>
+      <p class="mk-card-text">
+        El FAB flota por defecto por encima de la tabbar. En páginas sin tabbar, como
+        <a href="#detalle" class="mk-chip mk-mono">#detalle</a>, usa <span class="mk-mono">mk-fab-low</span> para
+        bajarlo. Añade <span class="mk-mono">mk-has-fab</span> al <span class="mk-mono">.mk-content</span> para que el
+        último contenido no quede tapado.
+      </p>
+    </div>
+  </main>
+
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#paginas" data-icon="arrow-r">Páginas</a>
+    <a class="mk-tab" href="#tabbar" data-icon="grid">Tabbar</a>
+    <a class="mk-tab" href="#extras" data-icon="list">Extras</a>
+  </nav>
+</section>
+
+<!-- =====================================================================
+     PÁGINA 6 · EXTRAS (navbar y tabbar sólidas)
+     ===================================================================== -->
+<section class="mk-page" id="extras">
+  <header class="mk-navbar mk-navbar-solid">
+    <div class="mk-navbar-inner">
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-panel="#menu" data-icon="menu" aria-label="Abrir menú"></button>
+      <h1 class="mk-navbar-title">Extras</h1>
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-theme-toggle data-icon="sun" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <main class="mk-content">
+    <div class="mk-card mk-card-hero">
+      <span class="mk-chip mk-chip-accent mk-mb-sm" data-icon="list">Extras</span>
+      <h2 class="mk-h1">Paneles, diálogos, <span class="mk-gradient-text">toasts</span> y más</h2>
+      <p class="mk-card-text">
+        Esta página usa <span class="mk-mono">mk-navbar-solid</span> arriba y <span class="mk-mono">mk-tabbar-solid</span>
+        abajo. Prueba los botones para abrir capas y lanzar notificaciones.
+      </p>
+    </div>
+
+    <h3 class="mk-section">Paneles y diálogos</h3>
+    <div class="mk-card">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-primary" data-mk-panel="#menu" data-icon="menu">Menú (izquierda)</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-violet" data-mk-panel="#panelAjustes" data-icon="settings">Ajustes (derecha)</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-success" data-mk-panel="#sheet" data-icon="upload">Bottom sheet</button>
+        <button type="button" class="mk-btn mk-btn-glass mk-btn-warning" data-mk-dialog="#dlgConfirmar" data-icon="help">Diálogo</button>
+      </div>
+      <p class="mk-card-text mk-mt-sm">Los paneles se deslizan desde su borde; los diálogos se centran sobre un fondo difuminado. Todo se cierra con <span class="mk-mono">Esc</span>, tocando fuera o con sus botones.</p>
+    </div>
+
+    <h3 class="mk-section">Toasts</h3>
+    <div class="mk-card">
+      <div class="mk-row">
+        <button type="button" class="mk-btn mk-btn-success" data-icon="check" onclick="MobilKit.toast('¡Guardado correctamente!', { type: 'success' })">Success</button>
+        <button type="button" class="mk-btn mk-btn-danger" data-icon="alert" onclick="MobilKit.toast('Algo salió mal', { type: 'danger' })">Danger</button>
+        <button type="button" class="mk-btn mk-btn-warning" data-icon="warning" onclick="MobilKit.toast('Revisa los datos', { type: 'warning' })">Warning</button>
+        <button type="button" class="mk-btn mk-btn-info" data-icon="info" onclick="MobilKit.toast('Novedad disponible', { type: 'info' })">Info</button>
+        <button type="button" class="mk-btn mk-btn-glass" data-icon="clock" onclick="MobilKit.toast('Toca este toast para cerrarlo', { duration: 0 })">Sin cierre automático</button>
+      </div>
+      <p class="mk-card-text mk-mt-sm"><span class="mk-mono">MobilKit.toast(mensaje, { type, duration })</span>: con <span class="mk-mono">duration: 0</span> se queda hasta que lo tocas.</p>
+    </div>
+
+    <h3 class="mk-section">Chips, badges y tema</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-row">
+        <span class="mk-chip mk-chip-accent">Destacado</span>
+        <span class="mk-chip">Etiqueta</span>
+        <span class="mk-chip" data-icon="palette">Con icono</span>
+        <span class="mk-badge">3</span>
+        <span class="mk-badge mk-badge-accent">9+</span>
+        <span class="mk-badge mk-badge-success">OK</span>
+        <span class="mk-badge mk-badge-neutral">v1</span>
+      </div>
+      <div class="mk-row">
+        <button type="button" class="mk-chip" data-mk-theme-set="sunset"><span class="mk-dot" style="background:#fb7185"></span>Sunset</button>
+        <button type="button" class="mk-chip" data-mk-theme-set="ocean"><span class="mk-dot" style="background:#38bdf8"></span>Ocean</button>
+        <button type="button" class="mk-chip" data-mk-theme-set="forest"><span class="mk-dot" style="background:#4ade80"></span>Forest</button>
+        <button type="button" class="mk-chip" data-mk-theme-set="neon"><span class="mk-dot" style="background:#e879f9"></span>Neon</button>
+        <button type="button" class="mk-chip" data-mk-theme-set="claro"><span class="mk-dot" style="background:#818cf8"></span>Claro</button>
+      </div>
+      <p class="mk-card-text">Los chips con <span class="mk-mono">data-mk-theme-set</span> cambian el tema y se marcan solos con <span class="mk-mono">.mk-active</span>.</p>
+    </div>
+
+    <h3 class="mk-section">Progreso y rango</h3>
+    <div class="mk-card mk-col">
+      <div class="mk-progress"><div class="mk-progress-bar" id="progressBar" style="--mk-progress: 40%"></div></div>
+      <div class="mk-field" style="margin-bottom: 0">
+        <label class="mk-label" for="progressRange">Mueve el rango para cambiar el progreso</label>
+        <div class="mk-range-row">
+          <input class="mk-range" id="progressRange" type="range" min="0" max="100" value="40">
+          <output>40</output>
+        </div>
+      </div>
+      <button type="button" class="mk-btn mk-btn-soft" data-icon="refresh" data-mk-dialog="#dlgConfirmar">Reiniciar al 40 % (abre diálogo)</button>
+      <p class="mk-card-text">El rango actualiza su relleno y el <span class="mk-mono">&lt;output&gt;</span> solos; el código de la demo conecta su valor con la barra de progreso.</p>
+    </div>
+
+    <h3 class="mk-section">Lista con interruptores</h3>
+    <ul class="mk-list">
+      <li class="mk-list-divider">Preferencias de la demo</li>
+      <li>
+        <div class="mk-list-item" data-icon="bell" style="cursor: default">
+          <span class="mk-grow">
+            <span class="mk-list-title">Avisos de navegación</span>
+            <span class="mk-list-sub">Muestra un toast al cambiar de página</span>
+          </span>
+          <label class="mk-switch" aria-label="Avisos de navegación">
+            <input type="checkbox" id="switchAvisos">
+            <span class="mk-switch-track"></span>
+          </label>
+        </div>
+      </li>
+      <li>
+        <div class="mk-list-item" data-icon="refresh" style="cursor: default">
+          <span class="mk-grow">
+            <span class="mk-list-title">Onda al pulsar (ripple)</span>
+            <span class="mk-list-sub">Actívala o desactívala en toda la app</span>
+          </span>
+          <label class="mk-switch" aria-label="Onda al pulsar">
+            <input type="checkbox" id="switchRipple" checked>
+            <span class="mk-switch-track"></span>
+          </label>
+        </div>
+      </li>
+      <li>
+        <a class="mk-list-item" href="#detalle" data-icon="eye">
+          <span class="mk-grow">
+            <span class="mk-list-title">Abrir página de detalle</span>
+            <span class="mk-list-sub">Con la transición pop de la página</span>
+          </span>
+          <span class="mk-icon mk-icon-forward mk-list-chevron"></span>
+        </a>
+      </li>
+    </ul>
+
+    <h3 class="mk-section">Zona abierta a otras librerías</h3>
+    <div class="mk-card" data-mk-island>
+      <div class="mk-card-title">data-mk-island</div>
+      <p class="mk-card-text">
+        Dentro de una isla MobilKit no intercepta clics, formularios ni gestos. Es la zona ideal para mapas, gráficos,
+        editores o cualquier librería externa.
+      </p>
+      <div class="mk-row mk-mt-sm">
+        <button type="button" class="mk-btn mk-btn-outline mk-btn-info" data-icon="send" onclick="MobilKit.toast('Clic nativo dentro de la isla')">Clic nativo</button>
+        <span class="mk-chip mk-mono" data-icon="lock">Zona aislada</span>
+      </div>
+    </div>
+
+    <details class="mk-collapse mk-mt">
+      <summary>¿Qué se usa en esta página?</summary>
+      <div class="mk-collapse-body">
+        <span class="mk-mono">mk-navbar-solid</span>, <span class="mk-mono">mk-tabbar-solid</span>,
+        <span class="mk-mono">mk-panel</span> (izquierdo, derecho y bottom sheet), <span class="mk-mono">mk-dialog</span>,
+        <span class="mk-mono">mk-toast</span> con sus cuatro tipos, <span class="mk-mono">mk-chip</span>,
+        <span class="mk-mono">mk-badge</span>, <span class="mk-mono">mk-progress</span>,
+        <span class="mk-mono">mk-range</span> y una isla <span class="mk-mono">data-mk-island</span>.
+      </div>
+    </details>
+  </main>
+
+  <!-- Tabbar sólida: misma navegación que las demás, sin desenfoque -->
+  <nav class="mk-tabbar mk-tabbar-solid" aria-label="Navegación principal (variante sólida)">
+    <a class="mk-tab" href="#inicio" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#paginas" data-icon="arrow-r">Páginas</a>
+    <a class="mk-tab" href="#tabbar" data-icon="grid">Tabbar</a>
+    <a class="mk-tab" href="#extras" data-icon="list">Extras</a>
+  </nav>
+</section>
+
+<!-- =====================================================================
+     CAPAS GLOBALES (fuera de las páginas para abrirlas desde cualquiera)
+     ===================================================================== -->
+
+<!-- Panel lateral izquierdo -->
+<aside class="mk-panel" id="menu" aria-label="Menú de navegación">
+  <div class="mk-row mk-between">
+    <span class="mk-chip mk-chip-accent" data-icon="grid">MobilKit Lab</span>
+    <button type="button" class="mk-btn mk-btn-icon mk-btn-sm mk-btn-soft" data-mk-close-panel data-icon="close" aria-label="Cerrar menú"></button>
+  </div>
+  <h2 class="mk-panel-title">Páginas</h2>
+  <p class="mk-card-text mk-small">Todas están en este mismo archivo HTML.</p>
+  <ul class="mk-list">
+    <li>
+      <a class="mk-list-item" href="#inicio" data-icon="home">
+        <span class="mk-grow"><span class="mk-list-title">Inicio</span><span class="mk-list-sub">Portada y atajos</span></span>
+        <span class="mk-icon mk-icon-forward mk-list-chevron"></span>
+      </a>
+    </li>
+    <li>
+      <a class="mk-list-item" href="#botones" data-icon="star">
+        <span class="mk-grow"><span class="mk-list-title">Botones</span><span class="mk-list-sub">Estilos, tamaños y navegación</span></span>
+        <span class="mk-icon mk-icon-forward mk-list-chevron"></span>
+      </a>
+    </li>
+    <li>
+      <a class="mk-list-item" href="#paginas" data-icon="arrow-r">
+        <span class="mk-grow"><span class="mk-list-title">Navegar</span><span class="mk-list-sub">Transiciones y API</span></span>
+        <span class="mk-icon mk-icon-forward mk-list-chevron"></span>
+      </a>
+    </li>
+    <li>
+      <a class="mk-list-item" href="#detalle" data-icon="eye">
+        <span class="mk-grow"><span class="mk-list-title">Detalle</span><span class="mk-list-sub">Sin tabbar, con FAB inferior</span></span>
+        <span class="mk-icon mk-icon-forward mk-list-chevron"></span>
+      </a>
+    </li>
+    <li>
+      <a class="mk-list-item" href="#tabbar" data-icon="grid">
+        <span class="mk-grow"><span class="mk-list-title">Tabbar</span><span class="mk-list-sub">4 ejemplos dentro de tarjetas</span></span>
+        <span class="mk-badge mk-badge-accent">4</span>
+      </a>
+    </li>
+    <li>
+      <a class="mk-list-item" href="#extras" data-icon="list">
+        <span class="mk-grow"><span class="mk-list-title">Extras</span><span class="mk-list-sub">Paneles, diálogos, toasts…</span></span>
+        <span class="mk-icon mk-icon-forward mk-list-chevron"></span>
+      </a>
+    </li>
+  </ul>
+  <div class="mk-card mk-card-hero mk-mt-sm">
+    <div class="mk-card-title">Tema</div>
+    <p class="mk-card-text mk-small">Cámbialo cuando quieras; se recuerda al recargar.</p>
+    <div class="mk-row mk-mt-sm">
+      <button type="button" class="mk-chip" data-mk-theme-set="dark"><span class="mk-dot" style="background:#3b82f6"></span>Dark</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="aurora"><span class="mk-dot" style="background:#2dd4bf"></span>Aurora</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="sunset"><span class="mk-dot" style="background:#fb7185"></span>Sunset</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="light"><span class="mk-dot" style="background:#818cf8"></span>Light</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Panel lateral derecho -->
+<aside class="mk-panel mk-panel-right" id="panelAjustes" aria-label="Ajustes rápidos">
+  <div class="mk-row mk-between">
+    <span class="mk-chip mk-chip-accent" data-icon="settings">Ajustes</span>
+    <button type="button" class="mk-btn mk-btn-icon mk-btn-sm mk-btn-soft" data-mk-close-panel data-icon="close" aria-label="Cerrar ajustes"></button>
+  </div>
+  <h2 class="mk-panel-title">Panel derecho</h2>
+  <p class="mk-card-text">Se desliza desde la derecha con <span class="mk-mono">mk-panel-right</span>.</p>
+  <div class="mk-card mk-col mk-mt-sm">
+    <div class="mk-card-title">Tema rápido</div>
+    <div class="mk-row">
+      <button type="button" class="mk-chip" data-mk-theme-set="dark"><span class="mk-dot" style="background:#3b82f6"></span>Dark</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="ocean"><span class="mk-dot" style="background:#38bdf8"></span>Ocean</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="forest"><span class="mk-dot" style="background:#4ade80"></span>Forest</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="neon"><span class="mk-dot" style="background:#e879f9"></span>Neon</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="claro"><span class="mk-dot" style="background:#818cf8"></span>Claro</button>
+    </div>
+  </div>
+  <div class="mk-card mk-mt-sm">
+    <div class="mk-card-title">Cerrar al navegar</div>
+    <p class="mk-card-text">Los paneles y diálogos se cierran solos al cambiar de página.</p>
+    <a href="#extras" class="mk-btn mk-btn-primary mk-btn-block mk-mt-sm" data-icon="list">Ir a Extras</a>
+  </div>
+</aside>
+
+<!-- Bottom sheet -->
+<aside class="mk-panel mk-panel-bottom" id="sheet" aria-label="Compartir ejemplo">
+  <h2 class="mk-panel-title">Compartir ejemplo</h2>
+  <p class="mk-card-text">Bottom sheet con <span class="mk-mono">mk-panel-bottom</span>. Toca fuera, pulsa un botón o usa <span class="mk-mono">Esc</span>.</p>
+  <div class="mk-row mk-mt">
+    <button type="button" class="mk-btn mk-btn-primary mk-grow" data-icon="copy" data-mk-close-panel data-demo-toast="Enlace copiado 🔗">Copiar enlace</button>
+    <button type="button" class="mk-btn mk-btn-glass mk-btn-icon" data-icon="share" aria-label="Compartir" data-mk-close-panel data-demo-toast="Compartiendo…"></button>
+    <button type="button" class="mk-btn mk-btn-soft mk-btn-icon" data-icon="close" aria-label="Cerrar" data-mk-close-panel></button>
+  </div>
+</aside>
+
+<!-- Diálogo: ayuda sobre multipágina (lo abre el FAB de Inicio) -->
+<div class="mk-dialog" id="dlgAyuda" role="dialog" aria-modal="true" aria-labelledby="dlgAyudaTitulo">
+  <div class="mk-dialog-card mk-glass">
+    <h3 class="mk-dialog-title" id="dlgAyudaTitulo">¿Multipágina en un solo HTML?</h3>
+    <p class="mk-dialog-text">
+      Sí. Las 6 pantallas de este ejemplo viven en este mismo archivo como secciones <span class="mk-mono">.mk-page</span>.
+      MobilKit muestra una cada vez, actualiza el hash (<span class="mk-mono">#inicio</span>, <span class="mk-mono">#tabbar</span>…)
+      y el botón Atrás del navegador sigue funcionando. Puedes enlazar directo a una pantalla: <span class="mk-mono">demo.html#detalle</span>.
+    </p>
+    <p class="mk-dialog-text mk-mt-sm">
+      Si prefieres separar páginas en otros archivos, <span class="mk-mono">MobilKit.loadPage('otra.html')</span> o
+      <span class="mk-mono">data-mk-ajax="true"</span> insertan el <span class="mk-mono">.mk-page</span> que traiga ese HTML
+      (requiere servidor HTTP).
+    </p>
+    <div class="mk-dialog-actions">
+      <button type="button" class="mk-btn mk-btn-primary" data-mk-close-dialog>Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Diálogo: confirmación (reinicia el progreso de Extras) -->
+<div class="mk-dialog" id="dlgConfirmar" role="dialog" aria-modal="true" aria-labelledby="dlgConfirmarTitulo">
+  <div class="mk-dialog-card">
+    <h3 class="mk-dialog-title" id="dlgConfirmarTitulo">¿Reiniciar el progreso?</h3>
+    <p class="mk-dialog-text">La barra y el rango de la página Extras volverán al 40 %.</p>
+    <div class="mk-dialog-actions">
+      <button type="button" class="mk-btn mk-btn-soft" data-mk-close-dialog>Cancelar</button>
+      <button type="button" class="mk-btn mk-btn-primary" id="btnReiniciarProgreso" data-icon="refresh" data-mk-close-dialog>Reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mobilkit.min.js"></script>
+<script>
+  /* ===== Código solo de esta demo (el framework no lo necesita) ===== */
+
+  // Toasts genéricos: cualquier elemento con data-demo-toast (y opcional data-demo-toast-type)
+  document.addEventListener('click', function (event) {
+    var trigger = event.target.closest('[data-demo-toast]');
+    if (!trigger) return;
+    var texto = trigger.getAttribute('data-demo-toast');
+    var tipo = trigger.getAttribute('data-demo-toast-type');
+    MobilKit.toast(texto, tipo ? { type: tipo } : undefined);
+  });
+
+  // Registro de la última navegación con el evento mk:pagechange
+  var ultimaTransicion = document.getElementById('demoUltimaTransicion');
+  var ultimaRuta = document.getElementById('demoUltimaRuta');
+  var detalleDesde = document.getElementById('detalleDesde');
+  var detalleTransicion = document.getElementById('detalleTransicion');
+
+  MobilKit.on('mk:pagechange', function (event) {
+    var detalle = event.detail;
+    var origen = detalle.from ? '#' + detalle.from.id : 'directo';
+    var destino = '#' + detalle.to.id;
+
+    if (ultimaTransicion) ultimaTransicion.textContent = detalle.transition;
+    if (ultimaRuta) ultimaRuta.textContent = origen + ' → ' + destino;
+
+    if (detalle.to.id === 'detalle') {
+      if (detalleDesde) detalleDesde.textContent = origen;
+      if (detalleTransicion) detalleTransicion.textContent = detalle.transition;
+    }
+  });
+
+  // Si MobilKit ya arrancó antes que este script (por ejemplo, si mueves los scripts),
+  // el evento inicial mk:pagechange ya ocurrió: pintamos los datos de la página visible.
+  (function pintarEstadoInicial() {
+    var activa = document.querySelector('.mk-page.mk-active');
+    if (!activa) return;
+    if (ultimaRuta && ultimaRuta.textContent === '—') {
+      ultimaTransicion.textContent = 'none';
+      ultimaRuta.textContent = 'directo → #' + activa.id;
+    }
+    if (activa.id === 'detalle') {
+      if (detalleDesde && detalleDesde.textContent === '—') detalleDesde.textContent = 'directo';
+      if (detalleTransicion && detalleTransicion.textContent === '—') detalleTransicion.textContent = 'none';
+    }
+  })();
+
+  // Rango que controla la barra de progreso de Extras
+  var rango = document.getElementById('progressRange');
+  var barra = document.getElementById('progressBar');
+  if (rango && barra) {
+    rango.addEventListener('input', function () {
+      barra.style.setProperty('--mk-progress', this.value + '%');
+    });
+  }
+
+  // Botón "Reiniciar" del diálogo de confirmación
+  var btnReiniciar = document.getElementById('btnReiniciarProgreso');
+  if (btnReiniciar && rango && barra) {
+    btnReiniciar.addEventListener('click', function () {
+      rango.value = 40;
+      rango.dispatchEvent(new Event('input', { bubbles: true }));
+      MobilKit.toast('Progreso reiniciado al 40 %', { type: 'info' });
+    });
+  }
+
+  // Interruptor: avisos de navegación (añade/quita un listener de mk:pagechange)
+  function avisoDeNavegacion(event) {
+    MobilKit.toast('Ahora en #' + event.detail.to.id, { type: 'info', duration: 1600 });
+  }
+  var switchAvisos = document.getElementById('switchAvisos');
+  if (switchAvisos) {
+    switchAvisos.addEventListener('change', function () {
+      if (this.checked) {
+        MobilKit.on('mk:pagechange', avisoDeNavegacion);
+        MobilKit.toast('Avisos de navegación activados', { type: 'info' });
+      } else {
+        MobilKit.off('mk:pagechange', avisoDeNavegacion);
+        MobilKit.toast('Avisos de navegación desactivados', { type: 'info' });
+      }
+    });
+  }
+
+  // Interruptor: onda al pulsar (ripple) global
+  var switchRipple = document.getElementById('switchRipple');
+  if (switchRipple) {
+    switchRipple.addEventListener('change', function () {
+      document.documentElement.setAttribute('data-mk-ripple', this.checked ? 'true' : 'false');
+      MobilKit.toast(this.checked ? 'Ripple activado' : 'Ripple desactivado', { type: 'info', duration: 1600 });
+    });
+  }
+</script>
+</body>
+</html>

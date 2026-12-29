@@ -1,0 +1,42 @@
+name: Integración continua
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24', '26']
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Instalar dependencias de desarrollo
+        run: npm install --no-audit --no-fund
+
+      - name: Comprobar que los .min están sincronizados con las fuentes
+        working-directory: .
+        run: |
+          node tests/build.mjs
+          git diff --exit-code -- css/mobilkit.min.css js/mobilkit.min.js
+
+      - name: Ejecutar pruebas
+        run: npm test

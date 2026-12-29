@@ -1,0 +1,78 @@
+name: Reportar un error
+description: Algo no funciona como se describe en la documentación o en la demo.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por informar del problema. Antes de continuar, busca si ya existe un issue parecido.
+        Si es un problema de **seguridad**, no uses este formulario: sigue [SECURITY.md](../../SECURITY.md).
+  - type: checkboxes
+    id: comprobaciones
+    attributes:
+      label: Comprobaciones previas
+      options:
+        - label: He buscado en los issues existentes y no he encontrado este problema.
+          required: true
+        - label: Uso la última versión de `main` o indico abajo la versión exacta.
+          required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción del problema
+      description: ¿Qué ocurre y qué esperabas que ocurriera?
+      placeholder: Al pulsar… ocurre… y esperaba…
+    validations:
+      required: true
+  - type: textarea
+    id: reproduccion
+    attributes:
+      label: Pasos para reproducirlo
+      description: Incluye un ejemplo mínimo de HTML/CSS/JS si es posible.
+      placeholder: |
+        1. Abrir demo.html en…
+        2. Pulsar…
+        3. Ver…
+      render: markdown
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de MobilKit
+      description: Valor de `MobilKit.version` o etiqueta de versión.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema activo
+      options:
+        - dark
+        - midnight
+        - aurora
+        - sunset
+        - ocean
+        - forest
+        - neon
+        - light
+        - No aplica / varios
+    validations:
+      required: false
+  - type: input
+    id: entorno
+    attributes:
+      label: Navegador y dispositivo
+      description: Por ejemplo Chrome 140 en Android 16, Safari en iPhone o Firefox en escritorio.
+      placeholder: Chrome 140 · Android 16
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Capturas, vídeos, enlaces o cualquier detalle que ayude a entender el problema.
+    validations:
+      required: false

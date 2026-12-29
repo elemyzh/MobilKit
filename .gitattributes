@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Los archivos minificados se ocultan en las estadísticas y diffs de GitHub
+*.min.css linguist-generated=true
+*.min.js linguist-generated=true

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" data-mk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070a14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>Marcador ETECSA · MobilKit</title>
+  <link rel="stylesheet" href="css/mobilkit.min.css">
+</head>
+<body>
+
+<section class="mk-page" id="inicio">
+  <header class="mk-navbar">
+    <div class="mk-navbar-inner">
+      <!-- Título alineado a la izquierda (marca) -->
+      <h1 class="mk-navbar-title mk-navbar-title-start">Etecsa</h1>
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-theme-toggle data-icon="sun" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <main class="mk-content">
+    <div class="mk-card mk-card-hero">
+      <span class="mk-chip mk-chip-accent mk-mb-sm" data-icon="phone">Marcador rápido</span>
+      <h2 class="mk-h1">Marcador <span class="mk-gradient-text">ETECSA</span></h2>
+      <p class="mk-card-text">Toca una opción para marcar directamente desde tu teléfono.</p>
+    </div>
+
+    <h3 class="mk-section">Servicios</h3>
+    <div class="mk-col">
+      <a href="tel:*222#" class="mk-btn mk-btn-primary mk-btn-lg mk-btn-block" data-icon="phone">Saldo y Recursos</a>
+      <a href="tel:*222*328#" class="mk-btn mk-btn-success mk-btn-lg mk-btn-block" data-icon="cart">Planes de Datos</a>
+      <!-- Servicios de ejemplo sin código USSD: se muestran como botones -->
+      <button type="button" class="mk-btn mk-btn-warning mk-btn-lg mk-btn-block" data-icon="cart">Bonos y Planes USD</button>
+      <button type="button" class="mk-btn mk-btn-danger mk-btn-lg mk-btn-block" data-icon="phone">Planes de Voz</button>
+      <button type="button" class="mk-btn mk-btn-glass mk-btn-primary mk-btn-lg mk-btn-block" data-icon="chat">Planes de SMS</button>
+      <button type="button" class="mk-btn mk-btn-glass mk-btn-success mk-btn-lg mk-btn-block" data-icon="check">Estado de Recarga</button>
+    </div>
+
+    <div class="mk-card mk-glass mk-mt">
+      <div class="mk-row">
+        <span class="mk-icon-box mk-icon-box-info mk-mb-sm" data-icon="info" style="margin-bottom: 0"></span>
+        <p class="mk-card-text mk-grow" style="margin: 0">
+          Este ejemplo usa <span class="mk-mono">mk-navbar</span>, <span class="mk-mono">mk-btn</span> con distintos temas y
+          <span class="mk-mono">mk-card</span>. Los enlaces <span class="mk-mono">tel:</span> los maneja el teléfono.
+        </p>
+      </div>
+    </div>
+  </main>
+
+</section>
+
+<script src="js/mobilkit.min.js"></script>
+</body>
+</html>

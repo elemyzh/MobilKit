@@ -1,0 +1,20 @@
+{
+  "name": "mobilkit-dev",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Herramientas opcionales de desarrollo de MobilKit (pruebas y minificado). El framework en sí no tiene dependencias.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs && node test.mjs --min && node integration.mjs && node check-html.mjs",
+    "test:min": "node test.mjs --min"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0"
+  }
+}

@@ -1,0 +1,49 @@
+name: Proponer una mejora
+description: Sugiere un componente, una utilidad, un tema o una mejora de la documentación.
+title: "[Mejora]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por tu propuesta. Cuéntanos qué problema resuelve y cómo encaja con la filosofía de MobilKit:
+        sin dependencias en producción, clases `mk-*`, sin tema automático y pensado para móvil y tablet.
+  - type: checkboxes
+    id: comprobaciones
+    attributes:
+      label: Comprobaciones previas
+      options:
+        - label: He buscado en los issues existentes y no he encontrado esta propuesta.
+          required: true
+        - label: He leído [docs/CARACTERISTICAS.md](../../docs/CARACTERISTICAS.md) y no está listada ya como próximo paso.
+          required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué problema o necesidad hay?
+      description: Describe la situación o la limitación que quieres resolver.
+    validations:
+      required: true
+  - type: textarea
+    id: solucion
+    attributes:
+      label: Solución propuesta
+      description: ¿Cómo te gustaría que se usara? Un ejemplo de HTML o de API ayuda mucho.
+      placeholder: |
+        <button class="mk-btn mk-btn-primary" data-icon="star">Ejemplo</button>
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: ¿Has probado alguna otra forma de resolverlo o existe algo parecido en MobilKit?
+    validations:
+      required: false
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Capturas, enlaces o referencias de otros frameworks o diseños.
+    validations:
+      required: false

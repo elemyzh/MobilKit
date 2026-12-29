@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" data-mk-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a14">
+  <title>Fixture de pruebas · MobilKit</title>
+</head>
+<body>
+<!--
+  Marcado mínimo que usan las pruebas de comportamiento (test.mjs).
+  No es una demo: solo incluye las páginas y controles que las pruebas necesitan
+  (#home, #botones, #formularios, #componentes, #temas, panel, bottom sheet, diálogos, rango y formulario).
+-->
+
+<section class="mk-page" id="home">
+  <header class="mk-navbar">
+    <div class="mk-navbar-inner">
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-panel="#menu" data-icon="menu" aria-label="Abrir menú"></button>
+      <h1 class="mk-navbar-title">Inicio</h1>
+    </div>
+  </header>
+  <main class="mk-content">
+    <details class="mk-collapse" open>
+      <summary>Colapsable de prueba</summary>
+      <div class="mk-collapse-body">Contenido del colapsable.</div>
+    </details>
+  </main>
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#home" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#formularios" data-icon="edit">Formulario</a>
+    <a class="mk-tab" href="#componentes" data-icon="grid">Componentes</a>
+    <a class="mk-tab" href="#temas" data-icon="palette">Temas</a>
+  </nav>
+  <button type="button" class="mk-fab mk-fab-primary" data-mk-dialog="#dlgNuevo" data-icon="plus" aria-label="Crear elemento"></button>
+</section>
+
+<section class="mk-page" id="botones">
+  <main class="mk-content">
+    <a href="#home" class="mk-btn mk-btn-soft" data-mk-back data-icon="back">Volver</a>
+  </main>
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#home" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#formularios" data-icon="edit">Formulario</a>
+    <a class="mk-tab" href="#componentes" data-icon="grid">Componentes</a>
+    <a class="mk-tab" href="#temas" data-icon="palette">Temas</a>
+  </nav>
+</section>
+
+<section class="mk-page" id="formularios">
+  <main class="mk-content">
+    <form class="mk-form" id="demoForm" autocomplete="off">
+      <div class="mk-field">
+        <label class="mk-label" for="nombre">Nombre</label>
+        <input class="mk-input" id="nombre" name="nombre" type="text" placeholder="Tu nombre">
+      </div>
+      <div class="mk-field">
+        <label class="mk-label" for="volumen">Volumen</label>
+        <div class="mk-range-row">
+          <input class="mk-range" id="volumen" name="volumen" type="range" min="0" max="100" value="65">
+          <output>65</output>
+        </div>
+      </div>
+    </form>
+  </main>
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#home" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#formularios" data-icon="edit">Formulario</a>
+    <a class="mk-tab" href="#componentes" data-icon="grid">Componentes</a>
+    <a class="mk-tab" href="#temas" data-icon="palette">Temas</a>
+  </nav>
+</section>
+
+<section class="mk-page" id="componentes">
+  <main class="mk-content">
+    <button type="button" class="mk-btn mk-btn-glass" data-mk-panel="#sheet" data-icon="upload">Bottom sheet</button>
+  </main>
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#home" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#formularios" data-icon="edit">Formulario</a>
+    <a class="mk-tab" href="#componentes" data-icon="grid">Componentes</a>
+    <a class="mk-tab" href="#temas" data-icon="palette">Temas</a>
+  </nav>
+</section>
+
+<section class="mk-page" id="temas">
+  <header class="mk-navbar">
+    <div class="mk-navbar-inner">
+      <h1 class="mk-navbar-title">Temas</h1>
+      <button type="button" class="mk-btn mk-btn-icon mk-btn-glass" data-mk-theme-toggle data-icon="sun" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+  <main class="mk-content">
+    <div class="mk-row">
+      <button type="button" class="mk-chip" data-mk-theme-set="dark">Dark</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="sunset">Sunset</button>
+      <button type="button" class="mk-chip" data-mk-theme-set="light">Light</button>
+    </div>
+  </main>
+  <nav class="mk-tabbar" aria-label="Navegación principal">
+    <a class="mk-tab" href="#home" data-icon="home">Inicio</a>
+    <a class="mk-tab" href="#botones" data-icon="star">Botones</a>
+    <a class="mk-tab" href="#formularios" data-icon="edit">Formulario</a>
+    <a class="mk-tab" href="#componentes" data-icon="grid">Componentes</a>
+    <a class="mk-tab" href="#temas" data-icon="palette">Temas</a>
+  </nav>
+</section>
+
+<!-- Capas globales -->
+<aside class="mk-panel" id="menu" aria-label="Menú principal">
+  <h2 class="mk-panel-title">Menú</h2>
+  <ul class="mk-list">
+    <li>
+      <a class="mk-list-item" href="#componentes" data-icon="grid">
+        <span class="mk-grow"><span class="mk-list-title">Componentes</span></span>
+      </a>
+    </li>
+  </ul>
+</aside>
+
+<aside class="mk-panel mk-panel-bottom" id="sheet" aria-label="Opciones">
+  <h2 class="mk-panel-title">Bottom sheet</h2>
+  <button type="button" class="mk-btn mk-btn-primary" data-mk-close-panel>Cerrar</button>
+</aside>
+
+<div class="mk-dialog" id="dlgNuevo" role="dialog" aria-modal="true" aria-labelledby="dlgNuevoTitulo">
+  <div class="mk-dialog-card">
+    <h3 class="mk-dialog-title" id="dlgNuevoTitulo">Crear elemento</h3>
+    <p class="mk-dialog-text">Diálogo de prueba.</p>
+    <div class="mk-dialog-actions">
+      <button type="button" class="mk-btn mk-btn-primary" data-mk-close-dialog data-icon="check">Crear</button>
+    </div>
+  </div>
+</div>
+
+<div class="mk-dialog" id="dlgInfo" role="dialog" aria-modal="true" aria-labelledby="dlgInfoTitulo">
+  <div class="mk-dialog-card">
+    <h3 class="mk-dialog-title" id="dlgInfoTitulo">Información</h3>
+    <p class="mk-dialog-text">Diálogo de prueba.</p>
+    <div class="mk-dialog-actions">
+      <button type="button" class="mk-btn mk-btn-primary" data-mk-close-dialog>Entendido</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

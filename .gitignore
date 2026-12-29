@@ -1,0 +1,11 @@
+# Dependencias de desarrollo (solo tests/)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
