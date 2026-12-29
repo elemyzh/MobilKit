@@ -27,8 +27,6 @@ La demo oficial es **[`demo.html`](demo.html)**: un solo archivo con 6 pantallas
 - **Tabbar**: ejemplos de tabbar glass, sólida, con badges y de 2 a 5 pestañas.
 - **Extras**: paneles, bottom sheet, diálogos, toasts, progreso, temas y una isla de integración.
 
-También incluye [`ejemplo.html`](ejemplo.html), un marcador de servicios ETECSA con enlaces `tel:`.
-
 Para servirla con un servidor estático: `npx serve .` y abre `/demo.html`. Si publicas el repositorio con **GitHub Pages** (Settings → Pages → rama `main`, carpeta `/`), la demo queda disponible en `https://<usuario>.github.io/<repositorio>/demo.html`.
 
 ## Inicio rápido
@@ -171,7 +169,6 @@ MobilKit no arrastra ninguna librería, pero puedes usar las que quieras. Su CSS
 ```text
 MobilKit/
 ├── demo.html                 Demo oficial: 6 páginas en un solo HTML
-├── ejemplo.html              Ejemplo real: marcador ETECSA
 ├── css/
 │   ├── mobilkit.css          Fuente legible y comentada (~72 KB)
 │   └── mobilkit.min.css      Versión minificada (~60 KB, iconos incluidos)
@@ -184,8 +181,8 @@ MobilKit/
 ├── tests/                    Herramientas de desarrollo (opcionales, no se usan en producción)
 │   ├── build.mjs             Minificador (esbuild)
 │   ├── test.mjs              31 pruebas de comportamiento (jsdom)
-│   ├── integration.mjs       14 pruebas de integración de las demos
-│   ├── check-html.mjs        Auditoría estática del HTML de las demos
+│   ├── integration.mjs       13 pruebas de integración de la demo
+│   ├── check-html.mjs        Auditoría estática del HTML de demo.html
 │   ├── fixture.html          Marcado mínimo para las pruebas de comportamiento
 │   ├── package.json          Dependencias solo de desarrollo
 │   └── README.md             Cómo ejecutar y ampliar las pruebas
@@ -216,7 +213,7 @@ El framework no necesita instalar nada. Las herramientas de `tests/` (minificado
 ```bash
 cd tests
 npm install        # solo esbuild y jsdom (desarrollo)
-npm test           # 31 pruebas de comportamiento (fuente y .min) + 14 de integración + auditoría HTML
+npm test           # 31 pruebas de comportamiento (fuente y .min) + 13 de integración + auditoría HTML
 npm run build      # regenera css/mobilkit.min.css y js/mobilkit.min.js
 ```
 
@@ -228,7 +225,7 @@ Pensado para móviles y tablets con navegadores modernos (últimas versiones de 
 
 ## Contribuir
 
-Las contribuciones son bienvenidas: código, documentación, pruebas, iconos o demos. Lee **[CONTRIBUTING.md](CONTRIBUTING.md)** y respeta el **[Código de conducta](CODE_OF_CONDUCT.md)**. Si encuentras un problema de seguridad, sigue **[SECURITY.md](SECURITY.md)** y no abras un issue público.
+Las contribuciones son bienvenidas: código, documentación, pruebas, iconos o mejoras para la demo. Lee **[CONTRIBUTING.md](CONTRIBUTING.md)** y respeta el **[Código de conducta](CODE_OF_CONDUCT.md)**. Si encuentras un problema de seguridad, sigue **[SECURITY.md](SECURITY.md)** y no abras un issue público.
 
 ## Créditos
 

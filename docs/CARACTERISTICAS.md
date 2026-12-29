@@ -13,7 +13,7 @@
 | Iconos | 57 SVG como máscaras CSS con `currentColor` (data URI, funcionan offline y con `file://`) |
 | Temas | 8 manuales: 7 oscuros (`dark`, `midnight`, `aurora`, `sunset`, `ocean`, `forest`, `neon`) + 1 claro (`light`) |
 | API | Clases `mk-*`, atributos `data-mk-*`, objeto global `MobilKit` y eventos `mk:*` |
-| Pruebas | `tests/`: 31 pruebas de comportamiento con jsdom (contra la fuente y contra el `.min`), 14 de integración y comprobación estática del HTML de las demos. `esbuild` y `jsdom` son `devDependencies` opcionales; la app no las necesita. |
+| Pruebas | `tests/`: 31 pruebas de comportamiento con jsdom (contra la fuente y contra el `.min`), 13 de integración y comprobación estática del HTML de la demo. `esbuild` y `jsdom` son `devDependencies` opcionales; la app no las necesita. |
 | Licencia | MIT |
 
 ## Componentes
@@ -159,7 +159,7 @@ La 1.0.0 no mantiene el marcado `data-role`. Esta tabla ayuda a convertir una p�
 | `data-theme="light"` en `<html>` | `data-mk-theme="light"` (o `"claro"`) en `<html>` |
 | `localStorage` `mk-theme` | Igual (clave `mk-theme`, más `mk-theme-last-dark` para el último tema oscuro); desactivable con `data-mk-persist="false"` |
 | `MobilKit.setThemeMode('auto')` | No existe el modo automático. Usa `MobilKit.setTheme('dark')` / `'light'` / etc. |
-| Clases/atributos de la demo anterior | Reescribir con las clases de `demo.html` y `ejemplo.html` de la 1.0.0 |
+| Clases/atributos de la demo anterior | Reescribir con las clases de `demo.html` de la 1.0.0 |
 
 Nota: en la 1.0.0 el CSS y los archivos `.min` son imprescindibles; los iconos no se cargan de ningún sprite externo, sino que están embebidos en `css/mobilkit.css` y `css/mobilkit.min.css`.
 
@@ -178,4 +178,4 @@ Nota: en la 1.0.0 el CSS y los archivos `.min` son imprescindibles; los iconos n
 - No hay componentes de calendario, autocompletado, pestañas de contenido, carrusel ni popup anclado.
 - No hay soporte RTL específico (el CSS usa propiedades lógicas en parte del layout, pero no está probado con `dir="rtl"`).
 - Sin empaquetado npm para el framework (la distribución es copiando los archivos); `tests/` tiene su propio `package.json` privado solo para desarrollo.
-- Incluye pruebas automatizadas con jsdom (`tests/`): navegación, tema, paneles, diálogos, formularios, AJAX, rangos, toasts, islas, gestos, integración de las demos y revisión estática del HTML. No incluye una suite en navegador real ni pruebas visuales; conviene probar en un dispositivo físico los cambios de CSS (el desenfoque, las máscaras y las safe areas dependen del navegador).
+- Incluye pruebas automatizadas con jsdom (`tests/`): navegación, tema, paneles, diálogos, formularios, AJAX, rangos, toasts, islas, gestos, integración de la demo y revisión estática del HTML. No incluye una suite en navegador real ni pruebas visuales; conviene probar en un dispositivo físico los cambios de CSS (el desenfoque, las máscaras y las safe areas dependen del navegador).

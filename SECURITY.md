@@ -26,7 +26,7 @@ Incluye siempre que puedas:
 
 - `js/mobilkit.js` y `js/mobilkit.min.js`.
 - `css/mobilkit.css` y `css/mobilkit.min.css` (incluye los iconos embebidos).
-- Las demos `demo.html` y `ejemplo.html` y las plantillas de `.github/`.
+- La demo `demo.html` y las plantillas de `.github/`.
 
 Quedan fuera de alcance:
 

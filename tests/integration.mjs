@@ -1,4 +1,4 @@
-// Pruebas de integración: arranca demo.html y ejemplo.html con sus scripts de demo.
+// Pruebas de integración: arranca demo.html con su script de demo.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -183,26 +183,6 @@ await test('demo: enlace profundo #detalle arranca en esa página', async () => 
   assert.equal(d2.getElementById('detalleTransicion').textContent, 'none');
   assert.ok(d2.querySelector('#detalle [data-mk-theme-toggle]'));
   dom2.window.close();
-});
-
-// ---------- ejemplo.html: enlaces externos y script de demo ----------
-await test('ejemplo: arranca en #inicio y no intercepta enlaces externos (tel:)', async () => {
-  const domE = boot('ejemplo.html');
-  const wE = domE.window, dE = wE.document;
-  assert.ok(dE.getElementById('inicio').classList.contains('mk-active'));
-  assert.equal(wE.location.hash, '#inicio');
-  const tel = dE.querySelector('a[href^="tel:"]');
-  const ev = new wE.MouseEvent('click', { bubbles: true, cancelable: true });
-  tel.addEventListener('click', e => e.preventDefault()); // evita navegación real en jsdom
-  tel.dispatchEvent(ev);
-  // MobilKit no cambia el hash ni abre capas al pulsar un enlace tel:
-  assert.equal(wE.location.hash, '#inicio');
-  const btn = dE.querySelector('button.mk-btn-warning');
-  btn.click();
-  assert.ok(!dE.getElementById('inicio').classList.contains('mk-open'));
-  wE.MobilKit.setTheme('aurora');
-  assert.equal(dE.documentElement.getAttribute('data-mk-theme'), 'aurora');
-  domE.window.close();
 });
 
 console.log(results.join('\n'));

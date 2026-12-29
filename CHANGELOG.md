@@ -28,9 +28,9 @@ Reescritura completa del framework: nueva API de clases, nuevos componentes, 8 t
 - **Transiciones de página**: `slide`, `slideback`, `fade`, `pop`, `flip`, `none`, por enlace (`data-mk-transition`), por dirección (`data-mk-direction="reverse"`) o por página.
 - **Carga AJAX de páginas** con `data-mk-ajax="true"` o `MobilKit.loadPage(url, transición)` y evento `mk:pageload`; si falla, navegación normal.
 - **Ripple** en botones, FAB, tabs, items de lista y chips; desactivable global (`data-mk-ripple="false"` en `<html>`) o por elemento; omitido con `prefers-reduced-motion: reduce`.
-- **Nuevas demos**: `demo.html` (demo principal multipágina con galería de botones, botones que cambian de página con las 6 transiciones, varias tabbars de ejemplo, capas globales e isla de integración) y `ejemplo.html` (marcador ETECSA).
+- **Demo oficial**: `demo.html`, multipágina en un solo HTML con galería de botones, botones que cambian de página con las 6 transiciones, varias tabbars de ejemplo, capas globales e isla de integración.
 - **Documentación**: `README.md` (portada y inicio rápido), `docs/USO.md` (guía y referencia de todas las clases, API y eventos), `docs/CARACTERISTICAS.md` (comparativa y migración), este `CHANGELOG.md` y los documentos para la comunidad: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE` y las plantillas de GitHub en `.github/`.
-- **Herramientas de desarrollo opcionales** en `tests/`: `build.mjs` (minificado con esbuild), `test.mjs` (31 pruebas de comportamiento con jsdom contra la fuente y contra el `.min` sobre `fixture.html`), `integration.mjs` (14 pruebas de integración de `demo.html` y `ejemplo.html`) y `check-html.mjs` (revisión estática del HTML de las demos). Son las únicas dependencias del repositorio y no se usan en producción. La integración continua de GitHub Actions ejecuta todo en Node 22, 24 y 26.
+- **Herramientas de desarrollo opcionales** en `tests/`: `build.mjs` (minificado con esbuild), `test.mjs` (31 pruebas de comportamiento con jsdom contra la fuente y contra el `.min` sobre `fixture.html`), `integration.mjs` (13 pruebas de integración de `demo.html`) y `check-html.mjs` (revisión estática del HTML de la demo). Son las únicas dependencias del repositorio y no se usan en producción. La integración continua de GitHub Actions ejecuta todo en Node 22, 24 y 26.
 
 ### Cambiado
 

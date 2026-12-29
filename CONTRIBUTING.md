@@ -34,7 +34,7 @@ npm test
 
 | Comando (dentro de `tests/`) | Qué hace |
 |---|---|
-| `npm test` | 31 pruebas de comportamiento con la fuente y con el `.min`, 14 pruebas de integración de las demos y revisión estática del HTML. |
+| `npm test` | 31 pruebas de comportamiento con la fuente y con el `.min`, 13 pruebas de integración de la demo y revisión estática del HTML. |
 | `npm run test:min` | Solo las pruebas de comportamiento contra `js/mobilkit.min.js`. |
 | `npm run build` | Regenera `css/mobilkit.min.css` y `js/mobilkit.min.js` con esbuild. |
 
@@ -45,7 +45,6 @@ Las dependencias (`esbuild` y `jsdom`) son **solo de desarrollo** y viven en `te
 ```
 MobilKit/
 ├── demo.html            Demo oficial (multipágina, botones, transiciones y tabbar)
-├── ejemplo.html         Ejemplo real pequeño (marcador ETECSA)
 ├── css/                 Hoja de estilos legible y minificada
 ├── js/                  Framework legible y minificado
 ├── docs/                Guía de uso (USO.md) y características (CARACTERISTICAS.md)
@@ -76,7 +75,7 @@ MobilKit/
 ### Añadir o cambiar componentes
 
 - Actualiza `docs/USO.md` (referencia de clases y atributos) y `docs/CARACTERISTICAS.md` si cambian las capacidades.
-- Añade pruebas en `tests/test.mjs` y, si afecta a las demos, en `tests/integration.mjs` y/o `tests/check-html.mjs` (la auditoría estática detecta clases o iconos inexistentes).
+- Añade pruebas en `tests/test.mjs` y, si afecta a la demo, en `tests/integration.mjs` y/o `tests/check-html.mjs` (la auditoría estática detecta clases o iconos inexistentes).
 - Añade una entrada bajo `[No publicado]` en `CHANGELOG.md` siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Si el cambio es visual, pruébalo en un navegador real o dispositivo; jsdom no evalúa el renderizado.
 - Los cambios incompatibles de API se estudian antes en un issue y suponen una versión mayor.

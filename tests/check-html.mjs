@@ -1,4 +1,4 @@
-// Comprobación estática de las demos: clases mk- definidas, iconos existentes,
+// Comprobación estática de la demo: clases mk- definidas, iconos existentes,
 // selectores y anclas internas, ids duplicados y estructura mínima de cada página.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ const cssBody = css.replace(/url\("data:image\/svg\+xml,[^"]*"\)/g, 'url("")');
 const definedClasses = new Set([...cssBody.matchAll(/\.(mk-[a-z0-9-]+)/g)].map(m => m[1]));
 const definedIcons = new Set([...css.matchAll(/\[data-icon="([a-z0-9-]+)"\]/g)].map(m => m[1]));
 
-for (const file of ['demo.html', 'ejemplo.html']) {
+for (const file of ['demo.html']) {
   const html = fs.readFileSync(root + '/' + file, 'utf8');
   const dom = new JSDOM(html);
   const d = dom.window.document;
@@ -65,5 +65,5 @@ for (const file of ['demo.html', 'ejemplo.html']) {
   if (issues.length) { problemCount += issues.length; console.log('   PROBLEMAS:\n   - ' + issues.join('\n   - ')); }
   else console.log('   Sin problemas detectados');
 }
-console.log(problemCount ? '\n' + problemCount + ' problema(s) encontrado(s)' : '\nHTML de las demos correcto');
+console.log(problemCount ? '\n' + problemCount + ' problema(s) encontrado(s)' : '\nHTML de la demo correcto');
 process.exit(problemCount ? 1 : 0);

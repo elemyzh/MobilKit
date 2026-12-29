@@ -11,7 +11,7 @@ const root = process.env.MK_ROOT
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const useMin = process.argv.includes('--min') || process.env.MK_MIN === '1';
 const framework = fs.readFileSync(root + (useMin ? '/js/mobilkit.min.js' : '/js/mobilkit.js'), 'utf8');
-// Marcado mínimo de pruebas (independiente de las demos)
+// Marcado mínimo de pruebas (independiente de la demo)
 const html = fs.readFileSync(root + '/tests/fixture.html', 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
 
 const wait = ms => new Promise(r => setTimeout(r, ms));

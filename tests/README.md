@@ -6,8 +6,8 @@ Esta carpeta **no forma parte del framework** y no es necesaria para usar MobilK
 |---|---|
 | `build.mjs` | Minifica `css/mobilkit.css` → `css/mobilkit.min.css` y `js/mobilkit.js` → `js/mobilkit.min.js` con esbuild. |
 | `test.mjs` | Pruebas de comportamiento con jsdom: arranque, temas, navegación, transiciones, paneles, diálogos, formularios, AJAX, rangos, toasts, colapsables, islas, gestos y API. |
-| `integration.mjs` | Arranca `demo.html` y `ejemplo.html` con su script de demo y simula clics reales (botones que navegan, tabs, FAB, diálogo, bottom sheet, temas, menú, transiciones, tabbar, isla y enlaces profundos). |
-| `check-html.mjs` | Comprobación estática de las demos: clases `mk-*` definidas en el CSS, iconos existentes, destinos de `data-mk-panel`/`data-mk-dialog`, `aria-labelledby`, `label[for]`, enlaces `#` y estructura de cada `.mk-page`. |
+| `integration.mjs` | Arranca `demo.html` con su script de demo y simula clics reales (botones que navegan, tabs, FAB, diálogo, bottom sheet, temas, menú, transiciones, tabbar, isla y enlaces profundos). |
+| `check-html.mjs` | Comprobación estática de la demo: clases `mk-*` definidas en el CSS, iconos existentes, destinos de `data-mk-panel`/`data-mk-dialog`, `aria-labelledby`, `label[for]`, enlaces `#` y estructura de cada `.mk-page`. |
 | `fixture.html` | Marcado mínimo que usan las pruebas de comportamiento (`test.mjs`): 5 páginas de prueba, panel, bottom sheet, diálogos, rango y formulario. No es una demo. |
 
 ## Cómo ejecutarlas
